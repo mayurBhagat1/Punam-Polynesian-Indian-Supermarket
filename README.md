@@ -1,24 +1,14 @@
-<img width="1402" height="1122" alt="907ba08f-35f4-40e2-8fbb-21513edd1a5b" src="https://github.com/user-attachments/assets/701a6433-c5e0-45af-b9dd-117968dbd5b0" />
+
 
 
 
 ---
 
 # 🌺 Punam Polynesian & Indian Supermarket Website  
-🚀 OFFICIAL LAUNCH ANNOUNCEMENT
+🚀 Official Launch Update
+We’re excited to share an update on our upcoming release! During our final code inspection, we saw an opportunity to enhance a few features to bring you an even better version of the product. We’re committed to delivering something truly special, and we’ve decided to extend the timeline slightly to ensure it meets all standards and includes some exciting new features.
 
-The countdown is over — all final testing has now been successfully completed, and the project is ready for release.
-
-We are excited to announce the official launch will take place on Sunday, 21st July 2026, between 12:00 PM and 8:00 PM (Australian Eastern Standard Time, Brisbane time).
-
-This release marks the moment everything goes live for you to explore, download, and experience firsthand. The full project will be available as a downloadable file, giving you access to view, interact with, and explore the complete source code and structure.
-
-If any unexpected technical issues occur during deployment or file transfer, a backup launch is scheduled for Monday, 22nd July 2026, or further updates will be provided if required.
-
-This is more than just a release — it’s a complete build ready for you to dive into.
-
-IMPORTANT NOTICE:
-Please read the license at the end of this page before downloading.
+We want to confirm that the expected launch will be around November to December this year, and we promise to keep you updated as we get closer to completion. Thank you for your continued support and understanding!
 
 ---
 
