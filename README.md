@@ -1,136 +1,479 @@
+# 🌺 Punam Polynesian & Indian Supermarket Website
 
+## 🚀 Official Launch Update
 
+We're excited to share an update on the upcoming launch of the **Punam Polynesian & Indian Supermarket Website**!
 
+During our final code inspection and testing, we identified opportunities to improve several existing features and introduce new functionality.
 
----
+These improvements include enhanced account management, role-based access, and a new manager-approved password reset system that allows users to recover access to their accounts without email verification.
 
-# 🌺 Punam Polynesian & Indian Supermarket Website  
-🚀 Official Launch Update
-We’re excited to share an update on our upcoming release! During our final code inspection, we saw an opportunity to enhance a few features to bring you an even better version of the product. We’re committed to delivering something truly special, and we’ve decided to extend the timeline slightly to ensure it meets all standards and includes some exciting new features.
+To ensure the website meets our quality, functionality and security requirements, we have decided to extend the development timeline slightly.
 
-We want to confirm that the expected launch will be around November to December this year, and we promise to keep you updated as we get closer to completion. Thank you for your continued support and understanding!
+**Our expected launch period is November to December 2026**, subject to the completion of final testing and deployment preparations.
+
+Thank you for your continued support, patience and understanding. We look forward to sharing more updates as we approach the official launch.
 
 ---
 
 ## 🧭 Introduction
 
-The **Punam Polynesian & Indian Supermarket Website** is being developed to serve both **customers** and **staff** with a seamless digital experience.  
+The **Punam Polynesian & Indian Supermarket Website** is being developed to provide customers, staff and managers with a convenient digital platform for supermarket services and daily operations.
 
-Currently, the site operates from the **backend folder**, which contains all active features. A modern **React-based frontend** is planned for launch soon, housed in the `frontend` folder.
+The website currently operates through a **Node.js and Express.js backend**, using EJS templates to display its pages.
+
+The active website files are located in the `backend` folder.
+
+A modern **React-based frontend** is planned for a future release and will be developed in the `frontend` folder.
+
+The system uses a MySQL database to manage customer accounts, product information, orders and password reset requests.
 
 ---
 
 ## 🎯 Purpose
 
-- 🛒 Let customers explore Polynesian & Indian products online  
-- 📆 Enable members to place bookings and manage accounts  
-- 🧑‍💼 Empower staff to manage products, customers, and orders in one system  
+The main purpose of this website is to:
+
+- 🛒 Allow customers to explore Polynesian and Indian supermarket products online.
+- 📦 Allow registered customers to place and track orders.
+- 👥 Provide account management for customers, staff and managers.
+- 🧑‍💼 Help staff manage supermarket products and orders.
+- 🔐 Provide role-based access to different website features.
+- 🔑 Allow users to request password resets with manager approval.
+- 📱 Provide a simple and accessible website experience across different devices.
 
 ---
 
 ## 🌟 Key Features
 
-### 👥 For Customers
-- **Public Product Page** – Browse products and categories without logging in  
-- **Member Login** – Registered users can place  orders  
-- **Order Tracking** – View order status (pending, complete, cancelled) and cancel within 30 seconds  
-- **Contact Page** – Reach out for support or inquiries  
-- **Mobile-Friendly Design** – Optimized for phones and tablets  
+### 👥 Customer Features
 
-### 🛠️ For Staff
-- **Product Management** – Add, edit, or remove items  
-- **Order Management** – View and process customer orders 
-- **Customer Management** – Maintain user accounts and details  
-- **Secure Database** – All data stored safely and efficiently  
+**1. Public Product Browsing**
+
+Visitors can browse available products without needing to log in.
+
+**2. Customer Registration and Login**
+
+Customers can create accounts and securely log in to access member features.
+
+**3. Online Ordering**
+
+Registered customers can place orders through the website.
+
+**4. Order Tracking**
+
+Customers can view their order status, including:
+
+- Pending
+- Complete
+- Cancelled
+
+The existing order cancellation feature allows customers to cancel an order within 30 seconds, where applicable.
+
+**5. Forgot Password**
+
+Customers who cannot access their accounts can submit a password reset request.
+
+**6. Password Reset Using a Temporary Code**
+
+After a manager approves the request and verifies the user's identity, the customer can receive a temporary reset code.
+
+The code is valid for 15 minutes and can only be used once.
+
+**7. Contact and Information Pages**
+
+Customers can access contact information, supermarket details and refund policy information.
+
+**8. Mobile-Friendly Design**
+
+The website is designed to support desktop, tablet and mobile users.
+
+### 🛠️ Staff Features
+
+**1. Product Management**
+
+Staff can manage supermarket products according to their assigned permissions, including adding and updating product information.
+
+**2. Order Management**
+
+Staff can view and process customer orders.
+
+**3. Staff Login**
+
+Staff members have their own accounts with role-based access.
+
+**4. Access Restrictions**
+
+Staff access is limited to the website features permitted for their role.
+
+### 🧑‍💼 Manager Features
+
+**1. User Management**
+
+Managers can access user management features to maintain registered accounts and customer information.
+
+**2. Role-Based Account Management**
+
+The website supports three user roles:
+
+| Role | Main access |
+|---|---|
+| Manager | User management and password reset approvals |
+| Staff | Assigned product and order management features |
+| Customer | Product browsing, ordering and account features |
+
+**3. Password Reset Request Management — New**
+
+Managers can access a dedicated page to review pending password reset requests.
+
+The manager page displays:
+
+- User ID
+- Customer or staff member's name
+- Registered email address
+- Account role
+- Password reset approval option
+
+**4. Manager-Approved Password Reset — New**
+
+Managers can approve password reset requests after verifying the user's identity.
+
+When a request is approved, the system generates a temporary reset code.
+
+The manager can provide this code directly to the verified user.
+
+**5. Temporary Code Security**
+
+The password reset system includes:
+
+- Securely generated temporary codes
+- Hashed reset codes stored in MySQL
+- A 15-minute expiration period
+- Single-use codes
+- Manager-only approval routes
+- Password hashing using bcrypt
+
+Additional security controls are planned before public deployment.
 
 ---
 
-## 🔄 How It Works
+## 🔑 New Feature: Manager-Approved Password Reset
 
-1. Visitors can browse products without logging in  
-2. To place an order, users must **log in as a customer**  
-3. Logged-in customers can request products and track orders  
-4. Orders appear on the **Order Tracking Page**  
-5. Staff log in to manage products, bookings, and customer accounts  
+The website now includes a password reset system that does not require sending emails.
+
+### How the Password Reset System Works
+
+**Step 1 — Request Password Reset**
+
+A customer or staff member visits:
+
+`/forgot-password`
+
+The user enters their registered email address and submits a password reset request.
+
+**Step 2 — Save Request in MySQL**
+
+If the account exists, the website creates a pending request in the database.
+
+The system uses the `password_reset_requests` table.
+
+**Step 3 — Manager Reviews Request**
+
+An authorised manager logs into the website and visits:
+
+`/manager/password-resets`
+
+The manager can view pending requests and verify the user's identity.
+
+**Step 4 — Manager Approves Request**
+
+After verification, the manager selects **Approve**.
+
+The system generates a temporary reset code and displays it to the manager.
+
+**Step 5 — User Receives Code**
+
+The manager provides the temporary code directly to the verified user.
+
+No automated email is required.
+
+**Step 6 — User Creates a New Password**
+
+The user visits:
+
+`/reset-password`
+
+The user enters:
+
+- Registered email address
+- Temporary reset code
+- New password
+- Password confirmation
+
+**Step 7 — Password Updated**
+
+If the details are valid, the system updates the password in MySQL.
+
+The temporary code is marked as used and cannot be reused.
+
+### Password Reset Pages
+
+| Page | URL |
+|---|---|
+| Forgot Password | `/forgot-password` |
+| Reset Password | `/reset-password` |
+| Manager Password Reset Requests | `/manager/password-resets` |
+
+The manager approval page is restricted to authenticated manager accounts.
+
+---
+
+## 🔄 How the Website Works
+
+1. Visitors open the supermarket website and browse products.
+2. Customers register or log in to access ordering features.
+3. Customers place orders and track their progress.
+4. Staff access their permitted product and order management features.
+5. Managers manage registered users and review password reset requests.
+6. Users who forget their passwords request manager approval.
+7. After identity verification, managers issue temporary reset codes.
+8. Users enter the codes to create new passwords.
+
+---
+
+## 🗄️ Database Management
+
+The website uses **MySQL** to store and manage its information.
+
+The current development database is:
+
+`punam_supermarket`
+
+### Main Database Tables
+
+| Table | Purpose |
+|---|---|
+| `user` | Stores registered customer, staff and manager accounts |
+| `product` | Stores supermarket product information |
+| `customer_orders` | Stores customer order information |
+| `password_reset_requests` | Stores manager-approved password reset requests |
+
+### Password Reset Database Information
+
+The `password_reset_requests` table stores information such as:
+
+- Request ID
+- User ID
+- Request status
+- Hashed temporary reset code
+- Code expiration time
+- Request creation date
+- Approval date
+- Approving manager ID
+- Password reset completion date
+
+Temporary reset codes are stored as hashes rather than plain text.
+
+---
+
+## 🔐 Authentication and Security
+
+The website uses several authentication and security features.
+
+**Current features include:**
+
+- Session-based login
+- Customer, staff and manager roles
+- Role-restricted website routes
+- Password verification using bcrypt
+- Hashed passwords in the database
+- Manager-approved password reset requests
+- Temporary reset codes
+- Expiring and single-use reset codes
+
+**Before public launch**, further security work is required, including secure session configuration, CSRF protection, rate limiting, HTTPS, secret management and additional testing.
 
 ---
 
 ## 🚧 Future Enhancements
 
-- ✨ Launch React frontend for smoother UX  
-- 💳 Integrate online payment options  
-- 📊 Build staff dashboards with analytics  
-- 🎁 Add loyalty programs and special offers  
+The following improvements are planned for future development:
+
+- ✨ **React Frontend** — Introduce a modern frontend for an improved user experience.
+- 💳 **Online Payments** — Support online payment options.
+- 📊 **Manager and Staff Dashboards** — Provide business analytics and operational reports.
+- 🎁 **Loyalty Program** — Introduce customer rewards and special offers.
+- 🔔 **Order Notifications** — Improve communication about order progress.
+- 📱 **Mobile Experience Improvements** — Continue improving responsiveness and accessibility.
+- 🔐 **Security Enhancements** — Strengthen authentication, account recovery and deployment security.
+
+These features are planned and are not all available in the current development version.
 
 ---
 
-## 🧾 Summary
+## 🧾 Current Development Summary
 
-The website offers:
+The website currently includes the following implemented or developed features:
 
-- ✅ A public product page for all visitors  
-- 🔐 A secure customer login system for bookings  
-- 📦 Real-time order tracking  
-- 🧑‍💼 Staff tools for managing operations  
+- ✅ Public product browsing
+- ✅ Customer registration and login
+- ✅ Customer, staff and manager account roles
+- ✅ Product management
+- ✅ Customer order management
+- ✅ Order tracking
+- ✅ MySQL database integration
+- ✅ Forgot Password request page
+- ✅ Manager password reset request page
+- ✅ Manager approval functionality
+- ✅ Temporary password reset code generation
+- ✅ Password reset form
+- ✅ Role-based access restrictions
 
-Currently hosted in the `backend` folder, the upcoming React frontend will elevate the customer experience.
+The manager password reset request page and database request handling have been tested during development. Full end-to-end password reset testing and security checks should be completed before launch.
 
 ---
 
 ## 🧰 Technologies Used
 
 | Technology | Purpose |
-|------------|---------|
-| Node.js + Express.js | Backend routing, login, and order handling |
-| EJS Templates | Dynamic page rendering |
-| MySQL / SQL | Secure data storage |
-| CSS | Custom styling and responsiveness |
-| Session Authentication | Login system for customers and staff |
-| React (Planned) | Modern frontend experience |
-| Cloud Deployment | Ready for AWS, Azure, etc. |
+|---|---|
+| Node.js | Runs the website backend |
+| Express.js | Handles routes and requests |
+| EJS | Displays dynamic website pages |
+| MySQL | Stores accounts, products, orders and reset requests |
+| mysql2 | Connects Node.js to MySQL |
+| JavaScript | Website functionality and backend logic |
+| HTML | Website page structure |
+| CSS | Styling and responsive layouts |
+| express-session | Manages login sessions |
+| bcryptjs | Hashes and verifies passwords |
+| Node.js Crypto | Generates and hashes reset codes |
+| React (Planned) | Future frontend development |
+| Cloud Deployment (Planned) | Future production hosting |
 
 ---
 
 ## 🚀 Getting Started
 
-1. **Install Requirements**  
-   - Node.js and MySQL  
+### 1. Install Requirements
 
-2. **Download the Project**  
-   - Extract the zip folder  
+Make sure the following software is installed:
 
-3. **Install Dependencies**  
-   ```bash
-   cd backend
-   npm install
-   ```
+- Node.js
+- npm
+- MySQL Server
+- A code editor such as Visual Studio Code
 
-4. **Set Up the Database**  
-   - Create a MySQL database  
-   - Import SQL file or create tables for users, products, and orders  
-   - Update connection settings in `db.js` or `.env`  
+### 2. Open the Project
 
-5. **Run the Project**  
-   ```bash
-   npm run dev -w backend dev
-   ```  
-   - Visit: `http://localhost:8080/`
+Open the Punam Supermarket project folder in Visual Studio Code.
 
-6. **Access the Website**  
-   - Browse products publicly  
-   - Log in to place or track orders  
+The active website is located inside the `backend` folder.
+
+### 3. Install Dependencies
+
+Open the terminal and run:
+
+```bash
+cd backend
+npm install
+```
+
+On Windows PowerShell, `npm.cmd install` can be used if PowerShell blocks the `npm` command.
+
+### 4. Set Up MySQL
+
+Create the database:
+
+```sql
+CREATE DATABASE IF NOT EXISTS punam_supermarket;
+```
+
+Import the project's database tables and data, including:
+
+- `user`
+- `product`
+- `customer_orders`
+- `password_reset_requests`
+
+Configure the database connection in:
+
+`backend/models/databaseMoedel.mjs`
+
+Database passwords and other credentials should be kept out of publicly shared source code.
+
+### 5. Start the Website
+
+From the backend folder, run:
+
+```powershell
+npm.cmd start
+```
+
+The development server runs at:
+
+`http://localhost:8080`
+
+### 6. Access the Website
+
+**Homepage**
+
+`http://localhost:8080/`
+
+**Login**
+
+`http://localhost:8080/login`
+
+**Forgot Password**
+
+`http://localhost:8080/forgot-password`
+
+**Reset Password**
+
+`http://localhost:8080/reset-password`
+
+**Manager Password Reset Requests**
+
+`http://localhost:8080/manager/password-resets`
+
+The manager page requires an authorised manager account.
+
+---
+
+## 📅 Development and Launch Status
+
+**Current Status:** Development and testing
+
+**Expected Launch:** November–December 2026
+
+**Active Website:** Node.js, Express.js and EJS
+
+**Planned Frontend:** React
+
+**Current Database:** MySQL
+
+**Latest Feature Added:** Manager-approved password reset system without email
+
+The official launch date will be confirmed after final testing, security improvements and deployment preparations.
 
 ---
 
 ## ⚠️ Disclaimer & License
 
-This license is valid from the date you download this file and remains active while in use.
+This website is currently under development and may be updated, modified or improved before its official release.
 
-By using this website, you accept all associated risks. The creators are not liable for any issues, damages, or data loss that may occur.
+The website and its associated software are provided subject to applicable laws and any agreed terms of use.
 
-You may not edit, copy, or distribute this code for commercial purposes without prior written authorization from Mayur Bhagat.
+To the extent permitted by law, the creators are not responsible for losses arising from unauthorised modification, misuse or operation outside the intended environment. Nothing in this disclaimer excludes rights or guarantees that cannot lawfully be excluded.
 
-© current year Mayur Bhagat, Punam Polynesian & Indian Supermarket. All rights reserved.
+**Copyright and Usage**
+
+All original website code, designs, documentation and related materials remain the intellectual property of their respective copyright owners.
+
+Unauthorised copying, redistribution, modification or commercial use of protected materials is prohibited except where permitted by law or an applicable licence.
+
+For commercial permissions, prior written authorisation must be obtained from Mayur Bhagat.
+
+**© 2026 Mayur Bhagat — Punam Polynesian & Indian Supermarket. All rights reserved.**
 
 ---
-
