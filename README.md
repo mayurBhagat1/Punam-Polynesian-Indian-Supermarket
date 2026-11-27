@@ -1,4 +1,6 @@
 🌺 Punam Polynesian & Indian Supermarket Website
+
+
 🚀 Official Launch Update
 We’re excited to announce that the Punam Polynesian & Indian Supermarket Website has now entered its final testing and validation stage.
 
@@ -17,6 +19,16 @@ The website currently operates through a Node.js and Express.js backend, using E
 The active website files are located in the backend folder.
 
 A modern React-based frontend is planned for a future release and will be developed in the frontend folder.
+
+
+website video demonstration
+
+customer page:
+
+
+https://github.com/user-attachments/assets/62f28cb8-5ebd-4415-a52f-a305ec08a85a
+
+
 
 The system uses a MySQL database to manage customer accounts, product information, orders and password reset requests.
 🎯 Purpose
